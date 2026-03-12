@@ -40,3 +40,6 @@ server/todo.db
 # generated native folders
 /ios
 /android
+
+# editor swap files
+*.swp
