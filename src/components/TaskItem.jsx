@@ -6,6 +6,8 @@
 import { StyleSheet, View, Text, Pressable, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
+const FONT = 'NotoSansSC_400Regular';
+
 export default function TaskItem({ task, onToggle, onDelete, onEdit }) {
     return (
         <View style={styles.container}>
@@ -73,6 +75,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: '#8A3E4E',
         flexShrink: 0,
+        fontFamily: FONT,
     },
     textCompleted: {
         textDecorationLine: 'line-through',

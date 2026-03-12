@@ -6,7 +6,6 @@ import { View, Text, TextInput, StyleSheet, Pressable, FlatList, Modal, Animated
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Calendar } from 'react-native-calendars';
-import { useFonts, Acme_400Regular } from '@expo-google-fonts/acme';
 import TaskItem from './TaskItem';
 import NavBar from './NavBar';
 import { fetchTasks, createTask, updateTask, deleteTask as deleteTaskApi } from '../services/api';
@@ -16,10 +15,9 @@ function generateId() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
 
+const FONT = 'NotoSansSC_400Regular';
+
 export default function TaskList() {
-    const [fontsLoaded] = useFonts({
-        Acme_400Regular,
-    });
     const [task, setTask] = useState('');           // 当前输入框内容
     const [tasks, setTasks] = useState([]);         // 任务数组 { id, title, completed }
     const [activeTab, setActiveTab] = useState('planned');  // 当前分区：planned或completed
@@ -101,10 +99,6 @@ export default function TaskList() {
         />
     );
 
-    if (!fontsLoaded) {
-        return null;
-    }
-
     return (
         <SafeAreaView style={styles.container} edges={['top']}>
             <View style={styles.header}>
@@ -134,7 +128,7 @@ export default function TaskList() {
                 <TextInput
                     value={task}
                     onChangeText={setTask}
-                    placeholder="Enter a task..."
+                    placeholder="输入任务..."
                     style={styles.input}
                     onSubmitEditing={addTask}
                     placeholderTextColor="#B7848F"
@@ -150,8 +144,8 @@ export default function TaskList() {
                 <View style={styles.empty}>
                     <Text style={styles.emptyText}>
                         {activeTab === 'planned'
-                            ? 'No planned tasks'
-                            : 'No completed tasks'}
+                            ? '暂无待办事项'
+                            : '暂无已完成事项'}
                     </Text>
                 </View>
             ) : (
@@ -167,7 +161,7 @@ export default function TaskList() {
                 <Pressable style={styles.modalBackdrop} onPress={() => setShowCalendar(false)}>
                     <View style={styles.calendarSheet}>
                         <View style={styles.calendarHeader}>
-                            <Text style={styles.calendarTitle}>Select Date</Text>
+                            <Text style={styles.calendarTitle}>选择日期</Text>
                             <Pressable onPress={() => setShowCalendar(false)}>
                                 <Ionicons name="close" size={20} color="#8A3E4E" />
                             </Pressable>
@@ -209,6 +203,9 @@ export default function TaskList() {
                                 monthTextColor: '#8A3E4E',
                                 arrowColor: '#D86B85',
                                 textDisabledColor: '#E5B8C4',
+                                textDayFontFamily: FONT,
+                                textMonthFontFamily: FONT,
+                                textDayHeaderFontFamily: FONT,
                             }}
                             enableSwipeMonths={false}
                             disableMonthChange
@@ -222,22 +219,22 @@ export default function TaskList() {
             <Modal visible={showEditModal} transparent animationType="fade">
                 <Pressable style={styles.modalBackdrop} onPress={() => setShowEditModal(false)}>
                     <View style={styles.editSheet}>
-                        <Text style={styles.editTitle}>Edit Task</Text>
+                        <Text style={styles.editTitle}>编辑任务</Text>
                         <TextInput
                             value={editingTitle}
                             onChangeText={setEditingTitle}
                             style={styles.editInput}
-                            placeholder="Update task..."
+                            placeholder="修改任务内容..."
                             placeholderTextColor="#B7848F"
                             autoFocus
                             onSubmitEditing={saveEdit}
                         />
                         <View style={styles.editActions}>
                             <Pressable style={styles.editBtnSecondary} onPress={() => setShowEditModal(false)}>
-                                <Text style={styles.editBtnTextSecondary}>Cancel</Text>
+                                <Text style={styles.editBtnTextSecondary}>取消</Text>
                             </Pressable>
                             <Pressable style={styles.editBtnPrimary} onPress={saveEdit}>
-                                <Text style={styles.editBtnTextPrimary}>Save</Text>
+                                <Text style={styles.editBtnTextPrimary}>保存</Text>
                             </Pressable>
                         </View>
                     </View>
@@ -265,7 +262,7 @@ const styles = StyleSheet.create({
         color: '#8A3E4E',
         marginBottom: 14,
         textAlign: 'center',
-        fontFamily: 'Acme_400Regular',
+        fontFamily: FONT,
     },
     dateRow: {
         flexDirection: 'row',
@@ -316,6 +313,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: '700',
         color: '#8A3E4E',
+        fontFamily: FONT,
     },
     calendar: {
         borderRadius: 12,
@@ -327,21 +325,6 @@ const styles = StyleSheet.create({
         padding: 16,
         borderWidth: 1,
         borderColor: '#F5C1CD',
-    },
-    editTitle: {
-        fontSize: 16,
-        fontWeight: '700',
-        color: '#8A3E4E',
-        marginBottom: 10,
-    },
-    editInput: {
-        height: 44,
-        borderWidth: 1,
-        borderColor: '#F5C1CD',
-        borderRadius: 10,
-        paddingHorizontal: 12,
-        backgroundColor: '#FFF1F4',
-        color: '#8A3E4E',
     },
     editActions: {
         flexDirection: 'row',
@@ -363,17 +346,10 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         backgroundColor: '#D86B85',
     },
-    editBtnTextSecondary: {
-        color: '#8A3E4E',
-        fontWeight: '600',
-    },
-    editBtnTextPrimary: {
-        color: '#FFFFFF',
-        fontWeight: '600',
-    },
     dateText: {
         color: '#8A3E4E',
         fontWeight: '600',
+        fontFamily: FONT,
     },
     inputRow: {
         flexDirection: 'row',
@@ -389,6 +365,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 14,
         backgroundColor: '#FFF7F9',
         color: '#8A3E4E',
+        fontFamily: FONT,
     },
     addButton: {
         marginLeft: 12,
@@ -410,6 +387,34 @@ const styles = StyleSheet.create({
     emptyText: {
         fontSize: 16,
         color: '#B7848F',
+        fontFamily: FONT,
+    },
+    editTitle: {
+        fontSize: 16,
+        fontWeight: '700',
+        color: '#8A3E4E',
+        marginBottom: 10,
+        fontFamily: FONT,
+    },
+    editInput: {
+        height: 44,
+        borderWidth: 1,
+        borderColor: '#F5C1CD',
+        borderRadius: 10,
+        paddingHorizontal: 12,
+        backgroundColor: '#FFF1F4',
+        color: '#8A3E4E',
+        fontFamily: FONT,
+    },
+    editBtnTextSecondary: {
+        color: '#8A3E4E',
+        fontWeight: '600',
+        fontFamily: FONT,
+    },
+    editBtnTextPrimary: {
+        color: '#FFFFFF',
+        fontWeight: '600',
+        fontFamily: FONT,
     },
 });
 

@@ -11,7 +11,7 @@
     "lint": "expo lint"
   },
   "dependencies": {
-    "@expo-google-fonts/acme": "^0.4.1",
+    "@expo-google-fonts/noto-sans-sc": "^0.4.3",
     "@expo/vector-icons": "^15.0.3",
     "@react-native-community/checkbox": "^0.5.20",
     "@react-native-community/datetimepicker": "8.4.4",

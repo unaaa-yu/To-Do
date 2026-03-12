@@ -4,8 +4,15 @@
  */
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { useFonts, NotoSansSC_400Regular } from '@expo-google-fonts/noto-sans-sc';
 
 export default function Layout() {
+    const [fontsLoaded] = useFonts({
+        NotoSansSC_400Regular,
+    });
+
+    if (!fontsLoaded) return null;
+
     return (
         <Tabs screenOptions={{
             tabBarActiveTintColor: '#FFC0CB'
@@ -23,7 +30,7 @@ export default function Layout() {
                   )
             }} />
             <Tabs.Screen name='profile' options={{
-                title: 'Profile',
+                title: '个人中心',
                 headerShown: false,
                 tabBarIcon: ({focused,color, size}) => (
                     <Ionicons 

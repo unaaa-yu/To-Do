@@ -4,6 +4,8 @@
  */
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 
+const FONT = 'NotoSansSC_400Regular';
+
 export default function NavBar({ activeTab, onTabChange }) {
     return (
         <View style={styles.container}>
@@ -12,7 +14,7 @@ export default function NavBar({ activeTab, onTabChange }) {
                 onPress={() => onTabChange('planned')}
             >
                 <Text style={[styles.tabText, activeTab === 'planned' && styles.tabTextActive]}>
-                    Planned
+                    待办事项
                 </Text>
             </Pressable>
             <Pressable
@@ -20,7 +22,7 @@ export default function NavBar({ activeTab, onTabChange }) {
                 onPress={() => onTabChange('completed')}
             >
                 <Text style={[styles.tabText, activeTab === 'completed' && styles.tabTextActive]}>
-                    Completed
+                    已完成
                 </Text>
             </Pressable>
         </View>
@@ -48,9 +50,11 @@ const styles = StyleSheet.create({
     tabText: {
         fontSize: 16,
         color: '#B7848F',
+        fontFamily: FONT,
     },
     tabTextActive: {
         color: '#8A3E4E',
         fontWeight: '600',
+        fontFamily: FONT,
     },
 });

@@ -1,10 +1,12 @@
 /**
  * Profile - 个人中心页
- * 头像、用户名、个人信息
+ * 头像、昵称、个人信息
  */
 import { useState } from 'react';
 import { View, Text, TextInput, StyleSheet, ScrollView, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+const FONT = 'NotoSansSC_400Regular';
 
 export default function Profile() {
     const [username, setUsername] = useState('');
@@ -22,7 +24,7 @@ export default function Profile() {
 
                 <TextInput
                     style={styles.input}
-                    placeholder="Username"
+                    placeholder="昵称"
                     value={username}
                     onChangeText={setUsername}
                     placeholderTextColor="#B7848F"
@@ -30,7 +32,7 @@ export default function Profile() {
 
                 <TextInput
                     style={[styles.input, styles.textArea]}
-                    placeholder="Personal Info"
+                    placeholder="个人简介"
                     value={personalInfo}
                     onChangeText={setPersonalInfo}
                     multiline
@@ -77,6 +79,7 @@ const styles = StyleSheet.create({
         marginBottom: 16,
         backgroundColor: '#FFF7F9',
         color: '#8A3E4E',
+        fontFamily: FONT,
     },
     textArea: {
         height: 100,
