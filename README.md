@@ -25,5 +25,4 @@ npm install
 npm start
 ```
 
-默认地址：`http://localhost:3000`  
 API 说明见 `server/README.md`。
