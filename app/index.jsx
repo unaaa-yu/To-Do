@@ -1,5 +1,5 @@
 /*
- * Index - app入口，重定向到 To Do List 标签页
+ * Index - app entry point, redirects to the To Do List tab
  */
 import { Redirect } from "expo-router";
 

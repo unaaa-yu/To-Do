@@ -1,9 +1,9 @@
 /**
- * 任务相关 API 路由
- * GET /api/tasks?date=YYYY-MM-DD        获取某一天全部
- * POST /api/tasks                       新增（body需包含date）
- * PATCH /api/tasks/:id?date=YYYY-MM-DD  更新（含状态切换）
- * DELETE /api/tasks/:id?date=YYYY-MM-DD 删除
+ * Task API routes
+ * GET /api/tasks?date=YYYY-MM-DD        Get all tasks for a date
+ * POST /api/tasks                       Create a task (body must include date)
+ * PATCH /api/tasks/:id?date=YYYY-MM-DD  Update a task (including status toggle)
+ * DELETE /api/tasks/:id?date=YYYY-MM-DD Delete a task
  */
 const express = require('express');
 const router = express.Router();

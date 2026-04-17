@@ -1,8 +1,8 @@
-# To Do List 服务端
+# To Do List Server
 
-Node.js + Express，提供任务增删改查 REST API。
+Node.js + Express, providing a REST API for task CRUD operations.
 
-## 安装与运行
+## Setup & Run
 
 ```bash
 cd server
@@ -10,19 +10,19 @@ npm install
 npm start
 ```
 
-默认端口 `3000`，可通过环境变量 `PORT` 修改。
+Default port is `3000`, configurable via the `PORT` environment variable.
 
-## API 说明
+## API Reference
 
-| 方法   | 路径                               | 说明           |
+| Method | Path                               | Description    |
 |--------|------------------------------------|----------------|
-| GET    | /api/tasks?date=YYYY-MM-DD         | 获取某天任务   |
-| POST   | /api/tasks                         | 新增任务，body: `{ title, id?, completed?, date }` |
-| PATCH  | /api/tasks/:id?date=YYYY-MM-DD     | 更新任务，body: `{ title?, completed? }`    |
-| DELETE | /api/tasks/:id?date=YYYY-MM-DD     | 删除任务       |
+| GET    | /api/tasks?date=YYYY-MM-DD         | Get tasks for a date |
+| POST   | /api/tasks                         | Create a task, body: `{ title, id?, completed?, date }` |
+| PATCH  | /api/tasks/:id?date=YYYY-MM-DD     | Update a task, body: `{ title?, completed? }` |
+| DELETE | /api/tasks/:id?date=YYYY-MM-DD     | Delete a task  |
 
-任务结构：`{ id: string, title: string, completed: boolean }`。
+Task shape: `{ id: string, title: string, completed: boolean }`.
 
-## 存储
+## Storage
 
-当前使用 SQLite（文件 `server/todo.db`），按日期分组持久化存储。
+Uses SQLite (file `server/todo.db`), grouped by date for persistent storage.

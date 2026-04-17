@@ -1,5 +1,5 @@
 /**
- * TaskList - 任务列表组件
+ * TaskList - task list component
  */
 import { useState, useEffect, useMemo } from 'react';
 import { View, Text, TextInput, StyleSheet, Pressable, FlatList, Modal, Animated } from 'react-native';
@@ -10,7 +10,7 @@ import TaskItem from './TaskItem';
 import NavBar from './NavBar';
 import { fetchTasks, createTask, updateTask, deleteTask as deleteTaskApi } from '../services/api';
 
-// 随机生成任务 ID 
+// Generate a random task ID
 function generateId() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
@@ -18,9 +18,9 @@ function generateId() {
 const FONT = 'NotoSansSC_400Regular';
 
 export default function TaskList() {
-    const [task, setTask] = useState('');           // 当前输入框内容
-    const [tasks, setTasks] = useState([]);         // 任务数组 { id, title, completed }
-    const [activeTab, setActiveTab] = useState('planned');  // 当前分区：planned或completed
+    const [task, setTask] = useState('');           // current input value
+    const [tasks, setTasks] = useState([]);         // task array { id, title, completed }
+    const [activeTab, setActiveTab] = useState('planned');  // active tab: planned or completed
     const [selectedDate, setSelectedDate] = useState(() => formatDateKey(new Date()));
     const [showCalendar, setShowCalendar] = useState(false);
     const dateLabel = useMemo(() => formatDateLabel(selectedDate), [selectedDate]);
@@ -29,27 +29,26 @@ export default function TaskList() {
     const [editingTitle, setEditingTitle] = useState('');
     const [showEditModal, setShowEditModal] = useState(false);
 
-    // 日期变化时：从服务端拉取
+    // Fetch tasks from server when date changes
     useEffect(() => {
         fetchTasks(selectedDate)
-            .then(setTasks([]))
+            .then((serverTasks) => {
+                setTasks(Array.isArray(serverTasks) ? serverTasks : []);
+            })
             .catch(() => setTasks([]));
     }, [selectedDate]);
 
-    // 新增任务
+    // Add a new task
     const addTask = async () => {
         const title = task.trim();
         if (!title) return;
         const newTask = { id: generateId(), title, completed: false };
         setTasks([...tasks, newTask]);
         setTask('');
-        const created = await createTask(newTask, selectedDate);
-        if (created && created.id !== newTask.id) {
-            setTasks((prev) => prev.map((t) => (t.id === newTask.id ? { ...t, id: created.id } : t)));
-        }
+        await createTask(newTask, selectedDate);
     };
 
-    // 切换任务完成状态
+    // Toggle task completion
     const toggleTask = async (id) => {
         const next = tasks.map((t) =>
             t.id === id ? { ...t, completed: !t.completed } : t
@@ -59,20 +58,20 @@ export default function TaskList() {
         if (item) await updateTask(id, { completed: item.completed }, selectedDate);
     };
 
-    // 删除任务
+    // Delete a task
     const deleteTask = async (id) => {
         setTasks(tasks.filter((t) => t.id !== id));
         await deleteTaskApi(id, selectedDate);
     };
 
-    // 打开编辑弹窗
+    // Open the edit modal
     const openEdit = (taskItem) => {
         setEditingTaskId(taskItem.id);
         setEditingTitle(taskItem.title);
         setShowEditModal(true);
     };
 
-    // 保存编辑
+    // Save edits
     const saveEdit = async () => {
         const nextTitle = editingTitle.trim();
         if (!nextTitle) return;
@@ -85,7 +84,7 @@ export default function TaskList() {
         setEditingTitle('');
     };
 
-    // 按完成状态筛选：计划中 / 已完成
+    // Filter by completion status: planned / completed
     const plannedTasks = tasks.filter((t) => !t.completed);
     const completedTasks = tasks.filter((t) => t.completed);
     const list = activeTab === 'planned' ? plannedTasks : completedTasks;
@@ -128,7 +127,7 @@ export default function TaskList() {
                 <TextInput
                     value={task}
                     onChangeText={setTask}
-                    placeholder="输入任务..."
+                    placeholder="Add a task..."
                     style={styles.input}
                     onSubmitEditing={addTask}
                     placeholderTextColor="#B7848F"
@@ -144,8 +143,8 @@ export default function TaskList() {
                 <View style={styles.empty}>
                     <Text style={styles.emptyText}>
                         {activeTab === 'planned'
-                            ? '暂无待办事项'
-                            : '暂无已完成事项'}
+                            ? 'No pending tasks'
+                            : 'No completed tasks'}
                     </Text>
                 </View>
             ) : (
@@ -161,37 +160,37 @@ export default function TaskList() {
                 <Pressable style={styles.modalBackdrop} onPress={() => setShowCalendar(false)}>
                     <View style={styles.calendarSheet}>
                         <View style={styles.calendarHeader}>
-                            <Text style={styles.calendarTitle}>选择日期</Text>
+                            <Text style={styles.calendarTitle}>Select Date</Text>
                             <Pressable onPress={() => setShowCalendar(false)}>
                                 <Ionicons name="close" size={20} color="#8A3E4E" />
                             </Pressable>
                         </View>
                         <Animated.View style={{ opacity: calendarFade }}>
-                        <Calendar
-                            current={selectedDate}
-                            onDayPress={(day) => {
-                                setSelectedDate(day.dateString);
-                                setShowCalendar(false);
-                            }}
-                            onMonthChange={() => {
-                                calendarFade.setValue(0.4);
-                                Animated.timing(calendarFade, {
-                                    toValue: 1,
-                                    duration: 220,
-                                    useNativeDriver: true,
-                                }).start();
-                            }}
-                            hideArrows={false}
-                            renderArrow={(direction) => (
-                                <Ionicons
-                                    name={direction === 'left' ? 'chevron-back' : 'chevron-forward'}
-                                    size={18}
-                                    color="#D86B85"
-                                />
-                            )}
-                            markedDates={{
-                                [selectedDate]: { selected: true, selectedColor: '#D86B85' },
-                            }}
+                            <Calendar
+                                current={selectedDate}
+                                onDayPress={(day) => {
+                                    setSelectedDate(day.dateString);
+                                    setShowCalendar(false);
+                                }}
+                                onMonthChange={() => {
+                                    calendarFade.setValue(0.4);
+                                    Animated.timing(calendarFade, {
+                                        toValue: 1,
+                                        duration: 220,
+                                        useNativeDriver: true,
+                                    }).start();
+                                }}
+                                hideArrows={false}
+                                renderArrow={(direction) => (
+                                    <Ionicons
+                                        name={direction === 'left' ? 'chevron-back' : 'chevron-forward'}
+                                        size={18}
+                                        color="#D86B85"
+                                    />
+                                )}
+                                markedDates={{
+                                    [selectedDate]: { selected: true, selectedColor: '#D86B85' },
+                                }}
                             theme={{
                                 backgroundColor: '#FFF7F9',
                                 calendarBackground: '#FFF7F9',
@@ -206,11 +205,12 @@ export default function TaskList() {
                                 textDayFontFamily: FONT,
                                 textMonthFontFamily: FONT,
                                 textDayHeaderFontFamily: FONT,
+                                textDayStyle: { marginTop: -2 },
                             }}
-                            enableSwipeMonths={false}
-                            disableMonthChange
-                            style={styles.calendar}
-                        />
+                                enableSwipeMonths={false}
+                                disableMonthChange
+                                style={styles.calendar}
+                            />
                         </Animated.View>
                     </View>
                 </Pressable>
@@ -219,22 +219,22 @@ export default function TaskList() {
             <Modal visible={showEditModal} transparent animationType="fade">
                 <Pressable style={styles.modalBackdrop} onPress={() => setShowEditModal(false)}>
                     <View style={styles.editSheet}>
-                        <Text style={styles.editTitle}>编辑任务</Text>
+                        <Text style={styles.editTitle}>Edit Task</Text>
                         <TextInput
                             value={editingTitle}
                             onChangeText={setEditingTitle}
                             style={styles.editInput}
-                            placeholder="修改任务内容..."
+                            placeholder="Edit task content..."
                             placeholderTextColor="#B7848F"
                             autoFocus
                             onSubmitEditing={saveEdit}
                         />
                         <View style={styles.editActions}>
                             <Pressable style={styles.editBtnSecondary} onPress={() => setShowEditModal(false)}>
-                                <Text style={styles.editBtnTextSecondary}>取消</Text>
+                                <Text style={styles.editBtnTextSecondary}>Cancel</Text>
                             </Pressable>
                             <Pressable style={styles.editBtnPrimary} onPress={saveEdit}>
-                                <Text style={styles.editBtnTextPrimary}>保存</Text>
+                                <Text style={styles.editBtnTextPrimary}>Save</Text>
                             </Pressable>
                         </View>
                     </View>
@@ -244,7 +244,7 @@ export default function TaskList() {
     );
 }
 
-// 样式定义 
+// Styles
 const styles = StyleSheet.create({
     container: {
         flex: 1,
@@ -268,6 +268,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 10,
+        marginTop: 2,
     },
     dateBtn: {
         width: 32,
@@ -358,14 +359,16 @@ const styles = StyleSheet.create({
     },
     input: {
         flex: 1,
-        height: 44,
+        minHeight: 44,
         borderWidth: 1,
         borderColor: '#F5C1CD',
         borderRadius: 22,
         paddingHorizontal: 14,
+        paddingVertical: 6,
         backgroundColor: '#FFF7F9',
         color: '#8A3E4E',
         fontFamily: FONT,
+        textAlignVertical: 'center',
     },
     addButton: {
         marginLeft: 12,
@@ -418,7 +421,7 @@ const styles = StyleSheet.create({
     },
 });
 
-// 把 Date 对象转成字符串 YYYY-MM-DD，用于存储请求的日期 key
+// Convert a Date object to YYYY-MM-DD string for API date key
 function formatDateKey(date) {
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -426,8 +429,7 @@ function formatDateKey(date) {
     return `${y}-${m}-${d}`;
 }
 
-// 把 YYYY-MM-DD 转成显示用的 YYYY/MM/DD。
-// 如果格式不对，就原样返回。
+// Convert YYYY-MM-DD to display format YYYY/MM/DD; returns input unchanged if invalid
 function formatDateLabel(dateKey) {
     const parts = dateKey.split('-').map((n) => parseInt(n, 10));
     if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) return dateKey;
@@ -435,8 +437,7 @@ function formatDateLabel(dateKey) {
     return `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}`;
 }
 
-// 基于当前 dateKey 前进或后退 deltaDays 天，返回新的 YYYY-MM-DD
-// 如果 dateKey 不合法，退回到今天
+// Shift dateKey forward or backward by deltaDays; falls back to today if dateKey is invalid
 function shiftDateKey(dateKey, deltaDays) {
     const parts = dateKey.split('-').map((n) => parseInt(n, 10));
     if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) {

@@ -1,9 +1,9 @@
 /**
- * 与服务端任务 API 通信
+ * Task API client
  */
 const API_BASE = __DEV__ ? 'http://localhost:3000' : ''; 
 
-/* 按日期获取任务列表 */
+/* Fetch tasks by date */
 export async function fetchTasks(dateKey) {
     if (!API_BASE) return null;
     try {
@@ -17,7 +17,7 @@ export async function fetchTasks(dateKey) {
     }
 }
 
-/* 按日期新增任务 */
+/* Create a task for a date */
 export async function createTask(task, dateKey) {
     if (!API_BASE) return null;
     try {
@@ -33,7 +33,7 @@ export async function createTask(task, dateKey) {
     }
 }
 
-/* 按日期更新任务 */
+/* Update a task for a date */
 export async function updateTask(id, patch, dateKey) {
     if (!API_BASE) return null;
     try {
@@ -50,7 +50,7 @@ export async function updateTask(id, patch, dateKey) {
     }
 }
 
-/* 按日期删除任务 */
+/* Delete a task for a date */
 export async function deleteTask(id, dateKey) {
     if (!API_BASE) return null;
     try {

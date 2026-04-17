@@ -1,23 +1,22 @@
 # To Do List App
 
-React Native (Expo) + Node.js (Express) + SQLite。支持按日期管理任务，包含任务新增、删除、编辑、状态切换，以及 Planned / Completed 双分区视图。前端内置日历选择日期与任务编辑弹窗。
+React Native (Expo) + Node.js (Express) + SQLite. Manage tasks by date, with add, delete, edit, and status toggle, plus a Planned / Completed dual-view. Frontend includes a calendar date picker and a task edit modal.
 
-## 功能
+## Features
 
-- 任务新增、删除、完成状态切换
-- 点击任务标题可编辑
-- Planned / Completed 双分区视图
-- 按日期管理任务（前后天切换 + 日历选择）
-- 粉色主题 UI
+- Add, delete, and toggle task completion
+- Tap a task title to edit it
+- Planned / Completed dual-view
+- Navigate tasks by date (prev/next day + calendar picker)
 
-## 运行前端
+## Run Frontend
 
 ```bash
 npm install
 npx expo start
 ```
 
-## 运行后端（SQLite）
+## Run Backend (SQLite)
 
 ```bash
 cd server
@@ -25,4 +24,4 @@ npm install
 npm start
 ```
 
-API 说明见 `server/README.md`。
+See `server/README.md` for API details.

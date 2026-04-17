@@ -1,9 +1,9 @@
 /**
- * Profile - 个人中心页
- * 头像、昵称、个人信息
+ * Profile - user profile page
+ * Avatar, username, and personal bio
  */
 import { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, ScrollView, Image } from 'react-native';
+import { View, Text, TextInput, StyleSheet, ScrollView, Image, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const FONT = 'NotoSansSC_400Regular';
@@ -24,7 +24,7 @@ export default function Profile() {
 
                 <TextInput
                     style={styles.input}
-                    placeholder="昵称"
+                    placeholder="Username"
                     value={username}
                     onChangeText={setUsername}
                     placeholderTextColor="#B7848F"
@@ -32,7 +32,7 @@ export default function Profile() {
 
                 <TextInput
                     style={[styles.input, styles.textArea]}
-                    placeholder="个人简介"
+                    placeholder="Bio"
                     value={personalInfo}
                     onChangeText={setPersonalInfo}
                     multiline
@@ -43,7 +43,7 @@ export default function Profile() {
     );
 }
 
-/* 样式定义 */
+/* Styles */
 const styles = StyleSheet.create({
     page: {
         flex: 1,
@@ -71,18 +71,23 @@ const styles = StyleSheet.create({
     },
     input: {
         width: '100%',
-        height: 44,
+        minHeight: 44,
         borderWidth: 1,
         borderColor: '#F5C1CD',
         borderRadius: 12,
         paddingHorizontal: 14,
+        paddingVertical: Platform.OS === 'android' ? 0 : 10,
         marginBottom: 16,
         backgroundColor: '#FFF7F9',
         color: '#8A3E4E',
         fontFamily: FONT,
+        fontSize: 14,
+        lineHeight: 18,
+        textAlignVertical: 'center',
+        includeFontPadding: false,
     },
     textArea: {
-        height: 100,
+        minHeight: 100,
         paddingTop: 12,
         textAlignVertical: 'top',
     },

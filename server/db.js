@@ -1,6 +1,6 @@
 /**
- * SQLite 数据库初始化
- * 使用 better-sqlite3，便于在路由中直接调用
+ * SQLite database initialization
+ * Uses better-sqlite3 for synchronous access in route handlers
  */
 const path = require('path');
 const Database = require('better-sqlite3');

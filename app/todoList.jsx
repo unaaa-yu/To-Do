@@ -1,5 +1,5 @@
 /*
- * To Do List 标签页
+ * To Do List tab
  */
 import { View, StyleSheet } from 'react-native';
 import TaskList from '../src/components/TaskList';

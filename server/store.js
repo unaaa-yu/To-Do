@@ -1,6 +1,6 @@
 /**
- * SQLite 任务存储
- * 按日期分组：dateKey => tasks[]
+ * SQLite task store
+ * Grouped by date: dateKey => tasks[]
  */
 const db = require('./db');
 

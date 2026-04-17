@@ -1,7 +1,6 @@
 /**
- * TaskItem - 单条任务项
- * 具有复选框、任务标题、删除按钮和编辑功能
- * props: task { id, title, completed }, onToggle, onDelete
+ * TaskItem - single task row
+ * Props: task { id, title, completed }, onToggle, onDelete, onEdit
  */
 import { StyleSheet, View, Text, Pressable, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -41,7 +40,7 @@ export default function TaskItem({ task, onToggle, onDelete, onEdit }) {
     );
 }
 
-// 样式定义 
+// Styles
 const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',

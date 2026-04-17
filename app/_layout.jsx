@@ -1,6 +1,6 @@
 /*
- * app布局：tab布局
- * 两个Tabs分别为：To Do List & Profile
+ * App layout: tab-based navigation
+ * Two tabs: To Do List & Profile
  */
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
@@ -30,7 +30,7 @@ export default function Layout() {
                   )
             }} />
             <Tabs.Screen name='profile' options={{
-                title: '个人中心',
+                title: 'Profile',
                 headerShown: false,
                 tabBarIcon: ({focused,color, size}) => (
                     <Ionicons 

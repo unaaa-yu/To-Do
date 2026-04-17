@@ -1,5 +1,5 @@
 /**
- * To Do List 服务端入口
+ * To Do List server entry point
  */
 const express = require('express');
 const cors = require('cors');
@@ -18,5 +18,5 @@ app.get('/health', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`To Do List API 运行在 http://localhost:${PORT}`);
+    console.log(`To Do List API running at http://localhost:${PORT}`);
 });

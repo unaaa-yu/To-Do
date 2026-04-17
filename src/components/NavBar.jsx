@@ -1,6 +1,6 @@
-/** 
- * NavBar - 顶部导航栏：自由切换Planned / Completed分区
- * props: activeTab ('planned'或'completed'), onTabChange 切换回调
+/**
+ * NavBar - top tab bar for switching between Planned / Completed views
+ * Props: activeTab ('planned' or 'completed'), onTabChange callback
  */
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 
@@ -14,7 +14,7 @@ export default function NavBar({ activeTab, onTabChange }) {
                 onPress={() => onTabChange('planned')}
             >
                 <Text style={[styles.tabText, activeTab === 'planned' && styles.tabTextActive]}>
-                    待办事项
+                    Planned
                 </Text>
             </Pressable>
             <Pressable
@@ -22,14 +22,14 @@ export default function NavBar({ activeTab, onTabChange }) {
                 onPress={() => onTabChange('completed')}
             >
                 <Text style={[styles.tabText, activeTab === 'completed' && styles.tabTextActive]}>
-                    已完成
+                    Completed
                 </Text>
             </Pressable>
         </View>
     );
 }
 
-// 样式定义 
+// Styles
 const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',
